@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatasaimanognakarnati/SIAM_Workshop/lesson_4/Psuedo_movement_with_forces'
+relocations:     []
+...

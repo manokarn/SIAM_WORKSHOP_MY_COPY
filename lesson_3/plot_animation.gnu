@@ -1,4 +1,4 @@
-set terminal wxt size 800,800
+set terminal qt size 800,800
 set title "Pseudo Cell Movement in 3D"
 set xlabel "x"
 set ylabel "y"
@@ -10,7 +10,7 @@ set zrange [-1:1]
 
 set xyplane at 0
 set view 60,30
-set view equal xy
+set view equal xyz
 
 set size 1,1
 set lmargin 0
@@ -22,7 +22,7 @@ set grid
 set border 4095
 unset key
 
-Nsteps = 10
+Nsteps = 500
 
 do for [i=0:Nsteps-1] {
     splot \

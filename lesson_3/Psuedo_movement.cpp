@@ -2,6 +2,7 @@
 #include <iostream>
 #include <cmath>
 #include <random>
+#include <vector>
 
 int main() {
     const int N_membrane = 120;
@@ -10,6 +11,18 @@ int main() {
 
     const double R_membrane = 1.0;
     const double R_interior_max = 0.95;
+
+    //Euler method parameter
+    const int N_steps = 1000;
+    const int output_every = 100;
+    const double dx = 0.01;
+    const double dy = 0;
+    const double dz = 0;
+
+
+
+    std::vector<double> membraneX, membraneY, membraneZ;
+    std::vector<double> interiorX, interiorY, interiorZ;
 
     std::ofstream membraneFile("membrane.dat");
     std::ofstream interiorFile("interior.dat");
@@ -28,7 +41,10 @@ int main() {
         double y = R_membrane * std::sin(theta);
         double z = 0.0;
 
-        membraneFile << x << " " << y << " " << z << "\n";
+        membraneX.push_back(x);
+        membraneY.push_back(y);
+        membraneZ.push_back(z);
+
     }
 
     // Create interior nodes
@@ -42,8 +58,44 @@ int main() {
         double y = r * std::sin(theta);
         double z = 0.0;
 
-        interiorFile << x << " " << y << " " << z << "\n";
+        interiorX.push_back(x);
+        interiorY.push_back(y);
+        interiorZ.push_back(z);
+
+
     }
+
+    //time stamp loop
+    for (int step =0; step < N_steps; step++ ){
+        // update membrane note
+        for(int i=0; i <N_membrane; i++){
+            membraneX[i] += dx;
+            membraneY[i] += dy;
+            membraneZ[i] += dz;
+        }
+
+    //update interior node
+    for(int i=0; i <N_interior; i++){
+        interiorX[i] += dx;
+        interiorY[i] += dy;
+        interiorZ[i] += dz;
+    }
+    //write to file
+
+    if (step % output_every == 0){
+        for(int i = 0; i < N_membrane; i++){
+            membraneFile << membraneX[i] << " " << membraneY[i] << " " << membraneZ[i] << " " << "\n";
+        }
+        membraneFile << "\n\n";
+
+        for(int i = 0; i < N_interior; i++){
+            interiorFile << interiorX[i] << " " << interiorY[i] << " " << interiorZ[i] << " " << "\n";
+        }
+        interiorFile << "\n\n";
+    }
+    }
+    
+
 
     membraneFile.close();
     interiorFile.close();

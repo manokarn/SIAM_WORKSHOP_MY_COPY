@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/venkatasaimanognakarnati/SIAM_Workshop/lesson_3/Psuedo_movement'
+relocations:     []
+...

@@ -4,9 +4,15 @@ set output "pseudo_movement.gif"
 set title "Pseudo Cell Movement"
 set xlabel "x"
 set ylabel "y"
+set zlabel "z"
 
 set xrange [-4:4]
 set yrange [-4:4]
+set zrange [-.5:5]
+
+set xyplane at 0
+set view  60,30
+set view equal xy
 
 set size square
 set lmargin 0
@@ -23,9 +29,9 @@ Nsteps = 10
 do for [i=0:Nsteps-1] {
     set title sprintf("Pseudo Cell Movement - Frame %d", i)
 
-    plot \
-        'membrane.dat' index i using 1:2 with points pt 7 ps 1.0 lc rgb "black", \
-        'interior.dat' index i using 1:2 with points pt 7 ps 0.6 lc rgb "red"
+    splot \
+        'membrane.dat' index i using 1:2:3 with points pt 7 ps 1.0 lc rgb "black", \
+        'interior.dat' index i using 1:2:3 with points pt 7 ps 0.6 lc rgb "red"
 }
 
 set output
